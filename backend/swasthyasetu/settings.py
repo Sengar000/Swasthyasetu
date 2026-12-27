@@ -1,8 +1,7 @@
 """Django settings for SwasthyaSetu backend.
 
 Reads secrets/config from backend/.env (see backend/.env.example).
-Uses PostgreSQL when DB_ENGINE=postgres and POSTGRES_DB is set,
-otherwise falls back to local SQLite for easy demo/local runs.
+Uses PostgreSQL only (no SQLite fallback).
 """
 
 import os
@@ -88,33 +87,19 @@ ASGI_APPLICATION = "swasthyasetu.asgi.application"
 
 
 # ---------------------------------------------------------------------------
-# Database: PostgreSQL from .env, SQLite fallback
+# Database: PostgreSQL only (configured from .env)
 # ---------------------------------------------------------------------------
 
-DB_ENGINE = os.getenv("DB_ENGINE", "").strip().lower()
-USE_POSTGRES = (
-    DB_ENGINE in {"postgres", "postgresql", "django.db.backends.postgresql"}
-    and bool(os.getenv("POSTGRES_DB"))
-)
-
-if USE_POSTGRES:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.postgresql",
-            "NAME": os.getenv("POSTGRES_DB"),
-            "USER": os.getenv("POSTGRES_USER", "postgres"),
-            "PASSWORD": os.getenv("POSTGRES_PASSWORD", ""),
-            "HOST": os.getenv("POSTGRES_HOST", "localhost"),
-            "PORT": os.getenv("POSTGRES_PORT", "5432"),
-        }
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.getenv("POSTGRES_DB", "swasthyasetu"),
+        "USER": os.getenv("POSTGRES_USER", "postgres"),
+        "PASSWORD": os.getenv("POSTGRES_PASSWORD", ""),
+        "HOST": os.getenv("POSTGRES_HOST", "localhost"),
+        "PORT": os.getenv("POSTGRES_PORT", "5432"),
     }
-else:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
-        }
-    }
+}
 
 
 # ---------------------------------------------------------------------------
