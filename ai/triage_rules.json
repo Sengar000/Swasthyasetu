@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "status": "draft",
+    "doctor_validated": false,
+    "notes": "Draft triage rules for demo and hackathon use only. Not doctor-validated. Do not use for real medical decisions."
+  },
+  "red_flags": [
+    {
+      "id": "chest_pain",
+      "label": "chest pain",
+      "words": [
+        "chest pain", "chest tightness", "tight chest", "chest pressure",
+        "pain in chest", "pain in the chest",
+        "seene mein dard", "seene me dard", "sine mein dard", "sine me dard",
+        "chhati mein dard", "chhati me dard", "chati mein dard", "chati me dard",
+        "seene mein jalan", "seene me jalan",
+        "सीने में दर्द", "सीने मे दर्द", "छाती में दर्द", "छाती मे दर्द", "सीने में जलन"
+      ]
+    },
+    {
+      "id": "breathing",
+      "label": "breathing trouble",
+      "words": [
+        "breathing trouble", "breathing difficulty", "difficulty breathing",
+        "trouble breathing", "shortness of breath", "short of breath",
+        "cannot breathe", "can not breathe", "unable to breathe", "breathless", "gasping",
+        "saans lene mein dikkat", "saans lene me dikkat",
+        "saans lene mein takleef", "saans lene me takleef",
+        "sans lene mein dikkat", "sans lene me dikkat",
+        "saans phoolna", "saans phulna", "saans nahi aa rahi", "saans nahi aa raha",
+        "सांस लेने में तकलीफ", "सांस लेने मे तकलीफ",
+        "सांस लेने में दिक्कत", "सांस लेने मे दिक्कत",
+        "सांस फूलना", "सांस नहीं आ रही"
+      ]
+    },
+    {
+      "id": "unconscious",
+      "label": "unconscious",
+      "words": [
+        "unconscious", "unresponsive", "not responsive", "fainted", "fainting",
+        "passed out", "cannot wake up", "can not wake up",
+        "behosh", "behos", "behosh ho gaya", "behosh ho gayi", "behosh ho gya",
+        "बेहोश", "बेहोशी", "बेहोश हो गया", "बेहोश हो गई"
+      ]
+    },
+    {
+      "id": "bleeding",
+      "label": "heavy bleeding",
+      "words": [
+        "heavy bleeding", "severe bleeding", "excessive bleeding", "profuse bleeding",
+        "bleeding heavily", "lots of blood", "blood loss",
+        "bahut khoon", "bahut khun", "zyada khoon", "jada khoon",
+        "khoon bahut", "khun bahut", "khoon beh raha", "khun beh raha",
+        "bahut khoon beh raha", "bahut khun beh raha",
+        "बहुत खून", "ज्यादा खून", "खून बह रहा", "अत्यधिक रक्तस्राव"
+      ]
+    },
+    {
+      "id": "seizure",
+      "label": "seizure",
+      "words": [
+        "seizure", "seizures", "convulsion", "convulsions", "convulsing",
+        "fits", "having fits", "fits aa rahe", "fits aaye",
+        "daura", "daure", "mirgi", "mirgi ka daura", "jhatke", "jhatka",
+        "दौरा", "दौरे", "मिर्गी", "मिर्गी का दौरा", "झटके"
+      ]
+    },
+    {
+      "id": "stroke",
+      "label": "stroke signs",
+      "words": [
+        "stroke", "face drooping", "drooping face", "facial droop",
+        "one side weak", "one side weakness", "weakness on one side",
+        "arm weakness", "slurred speech", "cannot speak", "unable to speak",
+        "ek taraf kamzori", "ek taraf kamzori", "ek taraf hath ya pair mein kamzori",
+        "chehre ka ek taraf latakna", "bolne mein dikkat", "bolne me dikkat",
+        "zubaan ladkhadana",
+        "एक तरफ कमजोरी", "चेहरा एक तरफ झुकना", "बोलने में दिक्कत", "बोलने मे दिक्कत",
+        "लकवा", "स्ट्रोक"
+      ]
+    }
+  ],
+  "symptoms": [
+    {
+      "id": "fever",
+      "label": "fever",
+      "level": "YELLOW",
+      "words": [
+        "fever", "high fever", "temperature", "bukhar", "bukhaar", "bukar", "bokhar",
+        "बुखार", "तेज बुखार", "ज्वर"
+      ]
+    },
+    {
+      "id": "cough",
+      "label": "cough",
+      "level": "GREEN",
+      "words": [
+        "cough", "dry cough", "wet cough", "khansi", "khaansi", "khasi", "khanshi",
+        "खांसी", "खाँसी", "कफ"
+      ]
+    },
+    {
+      "id": "cold",
+      "label": "cold",
+      "level": "GREEN",
+      "words": [
+        "cold", "common cold", "runny nose", "blocked nose", "sneezing",
+        "sardi", "zukaam", "zukam", "nazla", "naak beh rahi", "chheenk",
+        "सर्दी", "जुकाम", "ज़ुकाम", "नाक बह रही", "छींक"
+      ]
+    },
+    {
+      "id": "headache",
+      "label": "headache",
+      "level": "GREEN",
+      "words": [
+        "headache", "head pain", "migraine",
+        "sir dard", "sar dard", "sir mein dard", "sir me dard", "matha dard",
+        "सिर दर्द", "सर दर्द", "सिर में दर्द", "सिर मे दर्द", "आधा सिर दर्द"
+      ]
+    },
+    {
+      "id": "vomiting",
+      "label": "vomiting",
+      "level": "YELLOW",
+      "words": [
+        "vomiting", "vomit", "throwing up", "threw up", "nausea", "nauseous",
+        "ulti", "उल्टी", "उलटी", "मतली"
+      ]
+    },
+    {
+      "id": "diarrhoea",
+      "label": "diarrhoea",
+      "level": "YELLOW",
+      "words": [
+        "diarrhoea", "diarrhea", "loose motion", "loose motions", "loose stools",
+        "watery stool", "dast", "दस्त", "पतले दस्त", "लूज मोशन", "अतिसार"
+      ]
+    },
+    {
+      "id": "stomach_pain",
+      "label": "stomach pain",
+      "level": "YELLOW",
+      "words": [
+        "stomach pain", "stomach ache", "stomachache", "abdominal pain",
+        "belly pain", "tummy pain",
+        "pet dard", "pet me dard", "pet mein dard", "peth dard",
+        "पेट दर्द", "पेट में दर्द", "पेट मे दर्द", "पेट दुखना"
+      ]
+    },
+    {
+      "id": "body_ache",
+      "label": "body ache",
+      "level": "GREEN",
+      "words": [
+        "body ache", "body pain", "bodyache", "muscle pain", "aching body",
+        "badan dard", "badan me dard", "badan mein dard", "shareer dard",
+        "शरीर दर्द", "बदन दर्द", "बदन में दर्द", "बदन मे दर्द"
+      ]
+    },
+    {
+      "id": "sore_throat",
+      "label": "sore throat",
+      "level": "GREEN",
+      "words": [
+        "sore throat", "throat pain", "throat ache",
+        "gale mein dard", "gale me dard", "gala dard", "gale dard",
+        "गले में दर्द", "गले मे दर्द", "गला दर्द", "गले में खराश"
+      ]
+    },
+    {
+      "id": "rash",
+      "label": "rash",
+      "level": "YELLOW",
+      "words": [
+        "rash", "skin rash", "red spots", "itching", "itchy skin",
+        "daane", "daney", "khujli", "दाने", "दाद", "खुजली", "चकत्ते"
+      ]
+    },
+    {
+      "id": "weakness",
+      "label": "weakness",
+      "level": "YELLOW",
+      "words": [
+        "weakness", "feeling weak", "very weak", "fatigue", "tiredness",
+        "kamzori", "कमजोरी", "कमज़ोरी", "थकान"
+      ]
+    },
+    {
+      "id": "dizziness",
+      "label": "dizziness",
+      "level": "YELLOW",
+      "words": [
+        "dizziness", "dizzy", "giddiness", "lightheaded", "vertigo",
+        "chakkar", "chakar", "sir chakrana", "सिर चकराना", "सिर घूमना",
+        "चक्कर", "चक्कर आना"
+      ]
+    }
+  ],
+  "filler_words": [
+    "i", "am", "is", "are", "was", "were", "be", "been", "have", "has", "had",
+    "my", "me", "mine", "he", "she", "it", "we", "they", "you", "your", "his", "her", "their",
+    "a", "an", "the", "and", "or", "but", "also", "too", "very", "with", "from", "since",
+    "for", "past", "last", "about", "around", "approximately", "more", "less", "than",
+    "do", "does", "did", "can", "could", "would", "should",
+    "what", "when", "how", "why", "where", "which", "who",
+    "yes", "no", "ok", "okay", "please", "kindly", "sorry", "excuse",
+    "help", "doctor", "sir", "madam", "health", "worker", "problem", "feeling", "feel",
+    "having", "suffering", "complaint", "complaints", "symptom", "symptoms",
+    "patient", "child", "children", "baby", "kid", "person", "man", "woman",
+    "old", "elderly", "young", "boy", "girl", "son", "daughter",
+    "mother", "father", "wife", "husband", "grandmother", "grandfather",
+    "today", "yesterday",
+    "hai", "hain", "ho", "hoon", "hu", "hun", "raha", "rahi", "rahe",
+    "gaya", "gayi", "gaye", "mujhe", "muje", "mera", "meri", "mere",
+    "usko", "unko", "ko", "ka", "ki", "ke", "se", "me", "mein", "main", "mai",
+    "aur", "ya", "bhi", "bahut", "bohot", "thoda", "thora", "zyada", "jada",
+    "kuch", "kuchh", "nahi", "nai", "nahin", "na", "abhi", "ab", "aaj", "kal",
+    "parso", "parson", "sahab", "ji", "didi", "bhaiya", "madad", "shikayat",
+    "bachha", "bachhe", "baccha", "bacche", "bacchi", "budhe", "buzurg",
+    "budha", "budhi", "aadmi", "aurat", "ladka", "ladki", "beta", "beti",
+    "maa", "baap", "pati", "patni", "dada", "dadi", "nana", "nani",
+    "wala", "wali", "wale", "lagatar", "kya", "kyun", "kaise", "kab", "kahan",
+    "kaun", "haan", "matlab", "sirf", "only",
+    "है", "हैं", "हूं", "हूँ", "था", "थी", "थे", "और", "या", "भी",
+    "मुझे", "मेरा", "मेरी", "मेरे", "को", "का", "की", "के", "से", "में", "मे",
+    "बहुत", "थोड़ा", "कुछ", "नहीं", "ना", "अभी", "आज", "कल", "परसों",
+    "बच्चा", "बच्चे", "बच्ची", "बूढ़ा", "बुजुर्ग", "आदमी", "औरत",
+    "लड़का", "लड़की", "माँ", "पिता", "डॉक्टर", "साहब", "जी", "दीदी", "भैया",
+    "मदद", "शिकायत", "समस्या", "मैं", "मैंने", "रहा", "रही", "रहे",
+    "हो", "हुआ", "हुई", "हुए", "लगातार", "क्या", "क्यों", "कैसे", "कब", "कहाँ", "कौन",
+    "हाँ", "सिर्फ"
+  ]
+}
