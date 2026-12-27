@@ -12,7 +12,7 @@
 - **Scope: own and edit `backend/` and `ai/` only.** Do not overwrite teammates' work or edit other folders unless explicitly asked.
 
 ## Stack constraints
-- **PostgreSQL** (SQLite fallback for local runs).
+- **PostgreSQL** only (no SQLite fallback).
 - **No Redis, Celery or Firebase** for the demo.
 
 ## API docs
