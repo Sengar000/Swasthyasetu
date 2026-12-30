@@ -6,3 +6,6 @@ __pycache__/
 staticfiles/
 .git/
 .gitignore
+.env.*
+output/
+*.pdf

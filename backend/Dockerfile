@@ -14,6 +14,10 @@ RUN python -m pip install --no-cache-dir --upgrade pip \
 
 # Copy the Django project into the image.
 COPY . .
+COPY --from=ai_source /__init__.py /triage.py /triage_rules.json /ai/
+
+# The app only reads source files and connects to PostgreSQL.
+USER 10001:10001
 
 EXPOSE 8000
 

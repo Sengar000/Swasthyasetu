@@ -1,0 +1,1 @@
+"""Standalone SwasthyaSetu rules package."""
