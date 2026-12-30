@@ -5,11 +5,15 @@ Uses PostgreSQL only (no SQLite fallback).
 """
 
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Allow ai.triage alongside Django's separate triage application.
+sys.path.insert(0, str(BASE_DIR.parent))
 
 # Load backend/.env if present; real environment variables still win.
 load_dotenv(BASE_DIR / ".env")
@@ -26,11 +30,8 @@ def env_list(name, default=""):
     return [item.strip() for item in os.getenv(name, default).split(",") if item.strip()]
 
 
-SECRET_KEY = os.getenv(
-    "DJANGO_SECRET_KEY",
-    "django-insecure-dev-only-change-this-in-env",
-)
-DEBUG = env_bool("DJANGO_DEBUG", default=True)
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+DEBUG = env_bool("DJANGO_DEBUG")
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 
 
@@ -107,6 +108,8 @@ DATABASES = {
 # ---------------------------------------------------------------------------
 
 REST_FRAMEWORK = {
+    # Public endpoints such as health explicitly opt out.
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": [
         "rest_framework.renderers.JSONRenderer",
         "rest_framework.renderers.BrowsableAPIRenderer",

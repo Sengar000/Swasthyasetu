@@ -1,0 +1,243 @@
+[
+  {
+    "id": "P2-12",
+    "method": "POST",
+    "path": "/api/v1/patients/{patient_id}/consents/",
+    "requires": [
+      "session",
+      "CSRF",
+      "scope",
+      "key"
+    ],
+    "request": {
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000012",
+        "purpose": "VOICE_PROCESSING",
+        "decision": "WITHDRAWN",
+        "policy_version": "demo-1",
+        "given_by": "PATIENT",
+        "language_code": "hi-IN",
+        "consent_method": "ASSISTED_CONFIRMATION",
+        "previous_record_id": null,
+        "expected_revision": 0
+      }
+    },
+    "response": {
+      "status": 202,
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000012",
+        "purpose": "VOICE_PROCESSING",
+        "decision": "WITHDRAWN",
+        "policy_version": "demo-1",
+        "given_by": "PATIENT",
+        "language_code": "hi-IN",
+        "consent_method": "ASSISTED_CONFIRMATION",
+        "revision": 2,
+        "review_pending": true,
+        "effective": false,
+        "effective_at": "2026-12-31T04:30:00Z",
+        "expires_at": null,
+        "previous_record_id": "00000000-0000-4000-8000-000000000010"
+      }
+    },
+    "error": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "CONSENT_REVISION_CONFLICT",
+          "message": "Review the latest decision before granting.",
+          "fields": {},
+          "retryable": false
+        },
+        "request_id": "00000000-0000-4000-8000-000000000511"
+      }
+    },
+    "scenario": "stale-withdrawal"
+  },
+  {
+    "id": "P3-03",
+    "method": "POST",
+    "path": "/api/v1/encounters/{encounter_id}/assessments/",
+    "requires": [
+      "session",
+      "CSRF",
+      "scope",
+      "key"
+    ],
+    "request": {
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "language_code": "hi-IN",
+        "ai_consent_id": "00000000-0000-4000-8000-000000000011",
+        "input_mode": "PICTORIAL",
+        "catalogue_version": "demo-1",
+        "findings": [
+          {
+            "concept_code": "cough",
+            "assertion": "PRESENT",
+            "duration": {
+              "value": "3",
+              "unit": "DAYS"
+            }
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "encounter_id": "00000000-0000-4000-8000-000000000003",
+        "revision": 1,
+        "parent_assessment_id": null,
+        "input_mode": "PICTORIAL",
+        "input_basis": "EXTRACTED",
+        "language": {
+          "requested": "hi-IN",
+          "detected": null,
+          "route": "PICTORIAL"
+        },
+        "engine_level": "YELLOW",
+        "effective_level": "YELLOW",
+        "reason_codes": [
+          "DURATION_THRESHOLD"
+        ],
+        "findings": [
+          {
+            "id": "00000000-0000-4000-8000-000000000008",
+            "concept_code": "cough",
+            "concept_type": "SYMPTOM",
+            "assertion": "PRESENT",
+            "source": "PICTORIAL",
+            "duration": {
+              "value": "3",
+              "unit": "DAYS"
+            },
+            "confidence": null,
+            "sequence": 1
+          }
+        ],
+        "needs_clarification": false,
+        "questions": [],
+        "confirmation_status": "PENDING",
+        "read_back": {
+          "language_code": "hi-IN",
+          "text": "तीन दिन से खांसी है। क्या यह सही है?"
+        },
+        "rules": {
+          "version": "draft-0.1.0",
+          "status": "DRAFT",
+          "doctor_validated": false
+        },
+        "clinical_review_required": true,
+        "assessed_at": "2026-12-31T04:30:00Z"
+      }
+    },
+    "error": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "UNKNOWN_CONCEPT",
+          "message": "Refresh the approved catalogue.",
+          "fields": {},
+          "retryable": false
+        },
+        "request_id": "00000000-0000-4000-8000-000000000516"
+      }
+    },
+    "scenario": "pictorial"
+  },
+  {
+    "id": "P3-08",
+    "method": "POST",
+    "path": "/api/v1/assessments/{assessment_id}/confirmations/",
+    "requires": [
+      "session",
+      "CSRF",
+      "scope",
+      "key"
+    ],
+    "request": {
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000013",
+        "expected_revision": 1,
+        "decision": "CORRECTED",
+        "confirmation_method": "TAP",
+        "confirmed_by": "PATIENT",
+        "language_code": "hi-IN",
+        "result_assessment_id": "00000000-0000-4000-8000-000000000005",
+        "corrections": [
+          {
+            "operation": "REPLACE",
+            "finding_id": "00000000-0000-4000-8000-000000000008",
+            "assertion": "DENIED",
+            "duration": null
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000013",
+        "assessment_id": "00000000-0000-4000-8000-000000000004",
+        "decision": "CORRECTED",
+        "confirmed_at": "2026-12-31T04:30:00Z",
+        "result_assessment": {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "encounter_id": "00000000-0000-4000-8000-000000000003",
+          "revision": 2,
+          "parent_assessment_id": "00000000-0000-4000-8000-000000000004",
+          "input_mode": "TEXT",
+          "input_basis": "PATIENT_CONFIRMED",
+          "language": {
+            "requested": "hi-IN",
+            "detected": "hi-IN",
+            "route": "LOCAL_NLP"
+          },
+          "engine_level": "YELLOW",
+          "effective_level": "YELLOW",
+          "reason_codes": [
+            "NO_PRESENT_FINDING"
+          ],
+          "findings": [
+            {
+              "id": "00000000-0000-4000-8000-000000000035",
+              "concept_code": "cough",
+              "concept_type": "SYMPTOM",
+              "assertion": "DENIED",
+              "source": "PATIENT",
+              "duration": null,
+              "confidence": null,
+              "sequence": 1
+            }
+          ],
+          "needs_clarification": true,
+          "questions": [],
+          "confirmation_status": "CORRECTED",
+          "read_back": null,
+          "rules": {
+            "version": "draft-0.1.0",
+            "status": "DRAFT",
+            "doctor_validated": false
+          },
+          "clinical_review_required": true,
+          "assessed_at": "2026-12-31T04:30:00Z"
+        }
+      }
+    },
+    "error": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "ASSESSMENT_ALREADY_CONFIRMED",
+          "message": "A final decision already exists.",
+          "fields": {},
+          "retryable": false
+        },
+        "request_id": "00000000-0000-4000-8000-000000000521"
+      }
+    },
+    "scenario": "corrected"
+  }
+]

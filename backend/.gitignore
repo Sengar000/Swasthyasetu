@@ -4,3 +4,6 @@ venv/
 __pycache__/
 *.pyc
 staticfiles/
+/output/
+.env.*
+!.env.example
