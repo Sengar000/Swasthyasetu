@@ -1,0 +1,295 @@
+[
+  {
+    "scenario": "health-200",
+    "method": "GET",
+    "path": "/api/health",
+    "requires": [
+      "public"
+    ],
+    "request": {
+      "query": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "database": "ok",
+        "service": "swasthyasetu",
+        "triage_rules": "draft"
+      }
+    }
+  },
+  {
+    "scenario": "health-503",
+    "method": "GET",
+    "path": "/api/health",
+    "requires": [
+      "public"
+    ],
+    "request": {
+      "query": null
+    },
+    "response": {
+      "status": 503,
+      "body": {
+        "status": "degraded",
+        "database": "unavailable",
+        "service": "swasthyasetu",
+        "triage_rules": "draft"
+      }
+    }
+  },
+  {
+    "scenario": "RESOURCE_NOT_FOUND",
+    "id": "P2-09",
+    "method": "GET",
+    "path": "/api/v1/patients/{patient_id}/",
+    "requires": [
+      "session",
+      "scope"
+    ],
+    "request": {
+      "query": null
+    },
+    "response": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "Patient unavailable.",
+          "fields": {},
+          "retryable": false
+        },
+        "request_id": "00000000-0000-4000-8000-000000000708"
+      }
+    }
+  },
+  {
+    "scenario": "CONSENT_REVIEW_PENDING",
+    "id": "P3-03",
+    "method": "POST",
+    "path": "/api/v1/encounters/{encounter_id}/assessments/",
+    "requires": [
+      "session",
+      "CSRF",
+      "scope",
+      "key"
+    ],
+    "request": {
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "language_code": "hi-IN",
+        "ai_consent_id": "00000000-0000-4000-8000-000000000011",
+        "input_mode": "TEXT",
+        "text": "तीन दिन से खांसी है"
+      }
+    },
+    "response": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "CONSENT_REVIEW_PENDING",
+          "message": "Processing suspended pending consent review.",
+          "fields": {},
+          "retryable": false
+        },
+        "request_id": "00000000-0000-4000-8000-000000000716"
+      }
+    }
+  },
+  {
+    "scenario": "SERVICE_UNAVAILABLE",
+    "id": "P3-04",
+    "method": "POST",
+    "path": "/api/v1/encounters/{encounter_id}/voice-assessments/",
+    "requires": [
+      "session",
+      "CSRF",
+      "scope",
+      "key"
+    ],
+    "request": {
+      "body": {
+        "metadata": {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "language_code": "hi-IN",
+          "ai_consent_id": "00000000-0000-4000-8000-000000000011",
+          "voice_consent_id": "00000000-0000-4000-8000-000000000010"
+        },
+        "audio": "<binary omitted>"
+      }
+    },
+    "response": {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "SERVICE_UNAVAILABLE",
+          "message": "Use pictorial or assisted input.",
+          "fields": {},
+          "retryable": false
+        },
+        "request_id": "00000000-0000-4000-8000-000000000717"
+      }
+    }
+  },
+  {
+    "scenario": "IDEMPOTENCY_KEY_REUSED",
+    "id": "P2-08",
+    "method": "POST",
+    "path": "/api/v1/patients/",
+    "requires": [
+      "session",
+      "CSRF",
+      "scope",
+      "key"
+    ],
+    "request": {
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "full_name": "Synthetic Patient A",
+        "phone": null,
+        "village": "Test Village",
+        "date_of_birth": "1995-06-15",
+        "preferred_language": "hi-IN",
+        "sex": "UNKNOWN",
+        "registration_consent": {
+          "decision": "GRANTED",
+          "policy_version": "demo-1",
+          "given_by": "PATIENT",
+          "language_code": "hi-IN",
+          "consent_method": "ASSISTED_CONFIRMATION"
+        }
+      }
+    },
+    "response": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "IDEMPOTENCY_KEY_REUSED",
+          "message": "Use a new operation key for changed data.",
+          "fields": {},
+          "retryable": false
+        },
+        "request_id": "00000000-0000-4000-8000-000000000707"
+      }
+    }
+  },
+  {
+    "scenario": "unregistered-manual-alert",
+    "method": "POST",
+    "path": "/api/v1/alerts/",
+    "requires": [
+      "session",
+      "scope",
+      "CSRF",
+      "key"
+    ],
+    "request": {
+      "body": {
+        "alert_type": "MANUAL_EMERGENCY",
+        "encounter_id": null,
+        "assessment_id": null
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000098",
+        "status": "OPEN"
+      }
+    }
+  },
+  {
+    "scenario": "APPLIED",
+    "method": "POST",
+    "path": "/api/v1/sync/operations/",
+    "requires": [
+      "session",
+      "scope",
+      "CSRF",
+      "device"
+    ],
+    "request": {
+      "body": {
+        "device_id": "00000000-0000-4000-8000-000000000710",
+        "operations": [
+          {
+            "operation_id": "00000000-0000-4000-8000-000000000711",
+            "entity_id": "00000000-0000-4000-8000-000000000721",
+            "entity_type": "Encounter",
+            "operation_type": "CREATE",
+            "base_version": null,
+            "client_created_at": "2026-12-31T04:30:00Z",
+            "data": {
+              "patient_id": "00000000-0000-4000-8000-000000000002",
+              "encounter_type": "OPD",
+              "registration_mode": "OFFLINE"
+            }
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "server_time": "2026-12-31T04:31:00Z",
+        "results": [
+          {
+            "operation_id": "00000000-0000-4000-8000-000000000711",
+            "status": "APPLIED",
+            "entity_id": "00000000-0000-4000-8000-000000000721",
+            "result_version": 1,
+            "entity_status": "PROVISIONAL",
+            "official_token": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "REVIEW_REQUIRED",
+    "method": "POST",
+    "path": "/api/v1/sync/operations/",
+    "requires": [
+      "session",
+      "scope",
+      "CSRF",
+      "device"
+    ],
+    "request": {
+      "body": {
+        "device_id": "00000000-0000-4000-8000-000000000710",
+        "operations": [
+          {
+            "operation_id": "00000000-0000-4000-8000-000000000712",
+            "entity_id": "00000000-0000-4000-8000-000000000722",
+            "entity_type": "Encounter",
+            "operation_type": "CREATE",
+            "base_version": null,
+            "client_created_at": "2026-12-28T04:30:00Z",
+            "data": {
+              "patient_id": "00000000-0000-4000-8000-000000000002",
+              "encounter_type": "OPD",
+              "registration_mode": "OFFLINE"
+            }
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "server_time": "2026-12-31T04:31:00Z",
+        "results": [
+          {
+            "operation_id": "00000000-0000-4000-8000-000000000712",
+            "status": "REVIEW_REQUIRED",
+            "error_code": "OFFLINE_REVIEW_WINDOW_EXCEEDED",
+            "review_window_hours": 72,
+            "retain_locally": true
+          }
+        ]
+      }
+    }
+  }
+]
