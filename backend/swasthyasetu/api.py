@@ -183,7 +183,7 @@ class ContractView(APIView):
         return response
 
     def finalize_response(self, request, response, *args, **kwargs):
-        if (response.status_code == 200 and self.authentication_classes
+        if (200 <= response.status_code < 300 and self.authentication_classes
                 and "api_started" in request.session):
             refresh_session(request.session, timezone.now())
         response["X-Request-ID"] = str(request.request_id)

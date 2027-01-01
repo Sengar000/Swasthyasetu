@@ -43,7 +43,8 @@ class Login(ContractView):
         data = request.data
         if (not isinstance(data, dict) or set(data) != {"username", "password"}
                 or not all(isinstance(value, str) and value for value in data.values())
-                or not data["username"].strip() or len(data["username"]) > 150):
+                or not data["username"].strip() or len(data["username"]) > 150
+                or "\x00" in data["username"]):
             raise exceptions.ValidationError()
         user = auth.authenticate(request._request, username=data["username"], password=data["password"])
         if user is None or not user.is_active:

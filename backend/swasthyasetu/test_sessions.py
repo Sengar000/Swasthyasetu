@@ -144,6 +144,10 @@ class SessionContractTests(TestCase):
         for secret in (self.user.username, self.password, token, "wrong"):
             self.assertNotIn(secret, events)
 
+    def test_invalid_postgres_username(self):
+        data = dict(self.credentials, username="demo\x00user")
+        self.assert_error(self.post(LOGIN, data, self.bootstrap()), 400, "VALIDATION_ERROR")
+
     def test_strict_json_and_method(self):
         token = self.bootstrap()
         for data in (dict(self.credentials, role="DOCTOR"), {"username": "x"}, ["wrong"]):
