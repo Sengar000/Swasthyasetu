@@ -1,0 +1,53 @@
+{
+    "date_of_birth":  "1995-06-15",
+    "search":  {
+                   "id":  "P2-07",
+                   "method":  "POST",
+                   "path":  "/api/v1/patients/search/",
+                   "requires":  [
+                                    "session",
+                                    "CSRF",
+                                    "scope"
+                                ],
+                   "request":  {
+                                   "body":  {
+                                                "full_name":  "Synthetic Patient A",
+                                                "village":  "Test Village"
+                                            }
+                               },
+                   "response":  {
+                                    "status":  200,
+                                    "body":  {
+                                                 "results":  [
+                                                                 {
+                                                                     "id":  "00000000-0000-4000-8000-000000000002",
+                                                                     "full_name":  "Synthetic Patient A",
+                                                                     "patient_number":  "TEST-01-0001",
+                                                                     "phone_masked":  null,
+                                                                     "match_type":  "POSSIBLE"
+                                                                 }
+                                                             ],
+                                                 "pagination":  {
+                                                                    "page":  1,
+                                                                    "page_size":  10,
+                                                                    "has_next":  false,
+                                                                    "has_previous":  false
+                                                                }
+                                             }
+                                },
+                   "error":  {
+                                 "status":  400,
+                                 "body":  {
+                                              "error":  {
+                                                            "code":  "SEARCH_TOO_BROAD",
+                                                            "message":  "Add a qualifying search field.",
+                                                            "fields":  {
+
+                                                                       },
+                                                            "retryable":  false
+                                                        },
+                                              "request_id":  "00000000-0000-4000-8000-000000000506"
+                                          }
+                             }
+               }
+}

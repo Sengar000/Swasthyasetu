@@ -49,6 +49,8 @@ INSTALLED_APPS = [
     # Third-party
     "rest_framework",
     # SwasthyaSetu apps
+    "facilities",
+    "audit",
     "patients",
     "triage",
     "queueing",
@@ -58,6 +60,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "swasthyasetu.api.secure_https_cookies",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -67,6 +70,11 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = "swasthyasetu.urls"
+
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = CSRF_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES")
 
 TEMPLATES = [
     {

@@ -1,0 +1,7 @@
+.patient-workspace { display: grid; gap: 18px; min-width: 0; }
+.patient-workspace .ui-page-header { margin-bottom: 0; }
+.patient-demo { margin: 0; padding: 10px 14px; border: 1px solid #99f6e4; border-radius: 8px; color: #115e59; background: #f0fdfa; }
+.patient-search-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+.patient-note { color: #475569; font-size: 14px; line-height: 1.5; margin-bottom: 0; }
+.patient-pagination { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 16px; }
+@media (max-width: 720px) { .patient-search-grid { grid-template-columns: 1fr; } }
