@@ -1,0 +1,9 @@
+.queue-workspace { display: grid; gap: 18px; min-width: 0; }
+.queue-workspace > * { min-width: 0; }
+.queue-workspace .ui-page-header { margin-bottom: 0; }
+.queue-demo { margin: 0; padding: 12px 14px; border: 1px solid #99f6e4; border-radius: 8px; background: #f0fdfa; color: #115e59; line-height: 1.5; }
+.queue-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.queue-toolbar select { padding: 8px 12px; color: #0f172a; background: white; border: 1px solid #cbd5e1; border-radius: 8px; }
+.queue-toolbar span { color: #475569; font-size: 13px; margin-left: auto; }
+.queue-note { color: #475569; font-size: 14px; line-height: 1.5; margin-bottom: 0; }
+@media (max-width: 640px) { .queue-toolbar span { margin-left: 0; width: 100%; } }
