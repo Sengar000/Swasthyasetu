@@ -49,6 +49,8 @@ INSTALLED_APPS = [
     # Third-party
     "rest_framework",
     # SwasthyaSetu apps
+    "facilities",
+    "audit",
     "patients",
     "triage",
     "queueing",
