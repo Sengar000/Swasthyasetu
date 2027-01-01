@@ -1,0 +1,26 @@
+{
+    "facility_id":  "00000000-0000-4000-8000-000000000001",
+    "entries":  [
+                    {
+                        "label":  "Synthetic Patient A",
+                        "status":  "WAITING",
+                        "id":  "DEMO-A"
+                    },
+                    {
+                        "label":  "Synthetic example B",
+                        "status":  "IN_CONSULTATION",
+                        "id":  "DEMO-B"
+                    },
+                    {
+                        "label":  "Synthetic example C",
+                        "status":  "COMPLETED",
+                        "id":  "DEMO-C"
+                    },
+                    {
+                        "label":  "Synthetic example D",
+                        "status":  "WAITING",
+                        "id":  "DEMO-D"
+                    }
+                ],
+    "source":  "P2-05, P2-07, P2-14; queue rows are frontend-only illustrations"
+}

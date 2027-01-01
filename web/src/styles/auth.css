@@ -1,0 +1,12 @@
+.auth-screen { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #eff6f5; }
+.auth-card { width: min(100%, 460px); padding: 32px; box-shadow: 0 12px 38px #0f172a0c; }
+.auth-card h1 { margin: 8px 0; font-size: 28px; }
+.auth-brand { color: #0f766e; font-weight: 750; font-size: 22px; margin: 0 0 20px; }
+.auth-muted { color: #64748b; font-size: 14px; }
+.auth-demo { padding: 10px; background: #f0fdfa; color: #115e59; border-radius: 6px; font-size: 13px; margin: 20px 0; }
+.auth-toggle, .auth-choice { display: flex; align-items: center; gap: 10px; }
+.auth-submit { width: 100%; margin-top: 16px; }
+.auth-choices { border: 0; padding: 0; margin: 24px 0 0; }
+.auth-choices legend { font-weight: 600; margin-bottom: 10px; }
+.auth-choice { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 8px; cursor: pointer; }
+.auth-choice:has(input:checked) { border-color: #0f766e; background: #f0fdfa; }
