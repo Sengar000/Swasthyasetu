@@ -14,7 +14,14 @@ import PageHeader from "../components/common/PageHeader";
 import StatCard from "../components/common/StatCard";
 import "../styles/queue.css";
 
-const variants = { WAITING: "warning", IN_CONSULTATION: "info", COMPLETED: "success" };
+const variants = {
+    WAITING: "warning",
+    CALLED: "info",
+    IN_PROGRESS: "info",
+    COMPLETED: "success",
+    SKIPPED: "neutral",
+    CANCELLED: "neutral"
+};
 const columns = [
     { key: "id", label: "Demo reference" },
     { key: "label", label: "Synthetic patient" },
@@ -31,8 +38,11 @@ function QueueWorkspace({ scope }) {
     useEffect(() => {
         let cancelled = false;
         let timer;
+        let inFlight = false;
         async function load() {
-            if (cancelled) return;
+            if (cancelled || inFlight) return;
+            if (typeof document !== "undefined" && document.hidden) return;
+            inFlight = true;
             setBusy(true);
             let denied = false;
             try {
@@ -45,15 +55,35 @@ function QueueWorkspace({ scope }) {
                     setError(denied ? "Queue access unavailable. Check your session and working membership." : "Unable to refresh the demo queue.");
                 }
             } finally {
+                inFlight = false;
                 if (!cancelled) {
                     setBusy(false);
                     // Schedule only after the previous request settles. Stop on access denial.
-                    if (!denied) timer = setTimeout(load, 10000);
+                    if (!denied) schedule();
                 }
             }
         }
+        function schedule() {
+            clearTimeout(timer);
+            if (typeof document !== "undefined" && document.hidden) return;
+            timer = setTimeout(load, 10000);
+        }
+        function handleVisibility() {
+            if (document.hidden) {
+                clearTimeout(timer);
+                timer = undefined;
+            } else if (!inFlight) {
+                load();
+            }
+        }
+        schedule();
         timer = setTimeout(load, 0);
-        return () => { cancelled = true; clearTimeout(timer); };
+        document.addEventListener("visibilitychange", handleVisibility);
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+            document.removeEventListener("visibilitychange", handleVisibility);
+        };
     }, [scope, revision]);
 
     function refresh() {

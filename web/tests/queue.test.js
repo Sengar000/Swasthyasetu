@@ -27,6 +27,12 @@ test("status filter does not reorder or mutate data", () => {
     assert.equal(filterQueue(entries, "ALL").length, 4);
     assert.equal(filterQueue(entries, "UNKNOWN").length, 0);
 });
+test("status values match the QueueEntry database states", () => {
+    const entries = queueSnapshot(bundle, bundle.facility_id);
+    for (const row of entries) {
+        assert.ok(["WAITING", "CALLED", "IN_PROGRESS", "COMPLETED", "SKIPPED", "CANCELLED"].includes(row.status));
+    }
+});
 test("snapshots are isolated and contain no official token or priority", () => {
     const entries = queueSnapshot(bundle, bundle.facility_id);
     for (const row of entries) assert.deepEqual(Object.keys(row).sort(), ["id", "label", "status"]);

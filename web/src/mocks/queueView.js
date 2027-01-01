@@ -9,7 +9,12 @@ export function canViewQueue(scope, today = new Date().toISOString().slice(0, 10
 }
 
 export const statusLabels = Object.freeze({
-    WAITING: "Waiting", IN_CONSULTATION: "In consultation", COMPLETED: "Completed"
+    WAITING: "Waiting",
+    CALLED: "Called",
+    IN_PROGRESS: "In progress",
+    COMPLETED: "Completed",
+    SKIPPED: "Skipped",
+    CANCELLED: "Cancelled"
 });
 
 export function queueSnapshot(bundle, facilityId) {
@@ -21,7 +26,7 @@ export function queueStats(entries) {
     return {
         total: entries.length,
         waiting: entries.filter(row => row.status === "WAITING").length,
-        consultation: entries.filter(row => row.status === "IN_CONSULTATION").length,
+        consultation: entries.filter(row => row.status === "IN_PROGRESS").length,
         completed: entries.filter(row => row.status === "COMPLETED").length
     };
 }

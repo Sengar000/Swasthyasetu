@@ -65,6 +65,7 @@
 }
 
 .ui-card {
+    min-width: 0;
     padding: 24px;
     background: white;
     border: 1px solid #e2e8f0;
@@ -189,11 +190,13 @@
 
 .ui-table-wrapper {
     width: 100%;
+    max-width: 100%;
     overflow-x: auto;
 }
 
 .ui-table {
     width: 100%;
+    min-width: 465px;
     border-collapse: collapse;
     text-align: left;
 }
@@ -228,6 +231,22 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
+}
+
+@media (max-width: 640px) {
+    .ui-card {
+        padding: 16px;
+    }
+
+    .ui-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ui-table th,
+    .ui-table td {
+        white-space: nowrap;
+        padding: 12px;
+    }
 }
 
 .ui-button-group {
