@@ -1,0 +1,61 @@
+{
+    "id":  "P2-08",
+    "method":  "POST",
+    "path":  "/api/v1/patients/",
+    "requires":  [
+                     "session",
+                     "CSRF",
+                     "scope",
+                     "key"
+                 ],
+    "request":  {
+                    "body":  {
+                                 "id":  "00000000-0000-4000-8000-000000000002",
+                                 "full_name":  "Synthetic Patient A",
+                                 "phone":  null,
+                                 "village":  "Test Village",
+                                 "date_of_birth":  "1995-06-15",
+                                 "preferred_language":  "hi-IN",
+                                 "sex":  "UNKNOWN",
+                                 "registration_consent":  {
+                                                              "decision":  "GRANTED",
+                                                              "policy_version":  "demo-1",
+                                                              "given_by":  "PATIENT",
+                                                              "language_code":  "hi-IN",
+                                                              "consent_method":  "ASSISTED_CONFIRMATION"
+                                                          }
+                             }
+                },
+    "response":  {
+                     "status":  201,
+                     "body":  {
+                                  "id":  "00000000-0000-4000-8000-000000000002",
+                                  "facility_id":  "00000000-0000-4000-8000-000000000001",
+                                  "patient_number":  "TEST-01-0001",
+                                  "full_name":  "Synthetic Patient A",
+                                  "phone":  null,
+                                  "village":  "Test Village",
+                                  "date_of_birth":  "1995-06-15",
+                                  "preferred_language":  "hi-IN",
+                                  "sex":  "UNKNOWN",
+                                  "account_linked":  false,
+                                  "version":  1,
+                                  "updated_at":  "2026-12-31T04:30:00Z",
+                                  "registration_consent_id":  "00000000-0000-4000-8000-000000000007"
+                              }
+                 },
+    "error":  {
+                  "status":  409,
+                  "body":  {
+                               "error":  {
+                                             "code":  "DUPLICATE_REVIEW_REQUIRED",
+                                             "message":  "Review possible matches through authorized search.",
+                                             "fields":  {
+
+                                                        },
+                                             "retryable":  false
+                                         },
+                               "request_id":  "00000000-0000-4000-8000-000000000507"
+                           }
+              }
+}
